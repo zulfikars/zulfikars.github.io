@@ -750,7 +750,7 @@ header#banner.site-header nav.top-nav
 
 
 /* Start publication details on a new line after the linked title. */
-body.publications-page main#content ol li > a:first-child::after {
+body.publications-page main#content #op-eds-china-indonesia ~ ol li > a:first-child::after {
   content: "\A";
   white-space: pre;
 }
