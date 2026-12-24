@@ -747,3 +747,10 @@ header#banner.site-header nav.top-nav
     transform: translate(-50%, 0) scale(1) !important;
   }
 }
+
+
+/* Start publication details on a new line after the linked title. */
+body.publications-page main#content ol li > a:first-child::after {
+  content: "\A";
+  white-space: pre;
+}
