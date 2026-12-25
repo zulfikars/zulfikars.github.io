@@ -178,7 +178,6 @@
                         <li>"A Comparative Study of China's Approaches to Its Relationship with Qatar and the United Arab Emirates." M.A. Dissertation, The University of Manchester, 2015 (Available upon request).</li>
                         <li>"China's Arab-Israeli Conflict Policy." B.A. Thesis, Qatar University, 2014.</li>
 
-                  <div class="opeds">      
                   </ol><h3 id="op-eds-china-indonesia">Op-eds on China-Indonesia relations</h3><ol reversed="">
                         <li><a href="https://asiatimes.com/2026/12/should-indonesia-really-let-chinas-ai-fact-check-its-news/">"Should Indonesia really let China’s AI fact-check its news?"</a> <i>Asia Times</i>. 24 December 2026. (Co-authored)</li>
                         <li><a href="https://asiatimes.com/2026/12/indonesias-new-vice-president-and-his-ties-to-china/">"Indonesia’s new vice president and his ties to China."</a> <i>Asia Times</i>. 18 December 2026. (Co-authored)</li>
@@ -1051,7 +1050,12 @@
                         <li><a href="https://web.archive.org/web/20140419034019/http://www.yourmiddleeast.com/culture/qatars-sports-day-the-only-of-its-kinds-in-the-middle-east_21536">"Qatar's Sports Day: The only of its kinds in the Middle East."</a> <i>Your Middle East</i>. 11 February 2014.</li>
                         <li><a href="https://web.archive.org/web/20140304012542/https://www.yourmiddleeast.com/opinion/syrian-children-the-forgotten-victims_21522">"Syrian children: The forgotten victims."</a> <i>Your Middle East</i>. 10 February 2014.</li>
 </ol>
-</div>
+      <script>
+      var lists = document.querySelectorAll('h3[id^="op-eds-"] + ol, h3[id^="writing-"] + ol');
+      var total = 0;
+      lists.forEach(function (list) { total += list.children.length; });
+      lists.forEach(function (list) { list.start = total; total -= list.children.length; });
+      </script>
 </main>
 
 <footer id="footer">
