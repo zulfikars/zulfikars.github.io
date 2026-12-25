@@ -94,8 +94,29 @@
 
 <div class="page-layout wide-content-page">
 <main id="content">
-	<h3 id="Public speaking">Speaking Engagements</h3>
-	<ol reversed="">
+	
+<h3 id="Public speaking">Speaking Engagements</h3>
+
+<div class="speaking-filters" style="margin: 20px 0;">
+  <input
+    type="search"
+    id="speaking-search"
+    placeholder="Search speaking engagements..."
+    aria-label="Search speaking engagements"
+    style="width: 100%; padding: 12px; margin-bottom: 12px;"
+  >
+
+  <select
+    id="speaking-year"
+    aria-label="Filter by year"
+    style="width: 100%; padding: 12px;"
+  >
+    <option value="">All years</option>
+  </select>
+</div>
+
+<ol id="speaking-list" reversed="">
+
 				<li><i>July 2026:</i> "Foreign Authoritarian Influence in Asia and the Pacific: Current Trends, Emerging Risks, and Regional Dynamics" in the Asia Regional Workshop on Policy Development for Democratic Resilience organised by the International Republican Institute - Taipei, Taiwan.</li>
 				<li><i>July 2026:</i> "Quo Vadis, Academia?" in a panel organised by Asia Democracy Network at the China In The World Summit – Taipei, Taiwan.</li>
 				<li><i>July 2026:</i> "Chinese Influence in Malaysia and Indonesia: A Comparative Study – Economy, Politics, Media and Society" in a panel organised by Merdeka Center at the China in the World Summit - Taipei, Taiwan.</li>
@@ -257,7 +278,7 @@
 				<li><i>February 2015:</i> “Islam and Disability” in a public talk organised by the Indonesian Muslim Association - Manchester, UK.</li>
 				<li><i>December 2014:</i> “Islam and Disability” in the “Disability Awareness Week” seminar at the University of Northampton - Northampton, UK.</li>
 
-</li></li></li></ol></main><footer id="footer">
+</li></li></li></main><footer id="footer">
     © zulfikars.com. 
 </footer>
 </div><!-- /.page-layout -->
@@ -344,5 +365,63 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+
+	
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("speaking-search");
+  const yearFilter = document.getElementById("speaking-year");
+  const list = document.getElementById("speaking-list");
+
+  if (!searchInput || !yearFilter || !list) return;
+
+  const entries = Array.from(list.querySelectorAll(":scope > li"));
+
+  // Extract years from the engagement dates
+  const years = [...new Set(
+    entries.map(function (entry) {
+      const match = entry.textContent.match(/^\s*[A-Za-z]+,?\s+(\d{4})/);
+      return match ? match[1] : null;
+    }).filter(Boolean)
+  )].sort((a, b) => Number(b) - Number(a));
+
+  // Populate the year dropdown
+  years.forEach(function (year) {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearFilter.appendChild(option);
+  });
+
+  function filterEntries() {
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedYear = yearFilter.value;
+
+    const visibleEntries = entries.filter(function (entry) {
+      const text = entry.textContent.toLowerCase();
+      const match = entry.textContent.match(/^\s*[A-Za-z]+,?\s+(\d{4})/);
+      const entryYear = match ? match[1] : "";
+
+      return text.includes(query) &&
+             (!selectedYear || entryYear === selectedYear);
+    });
+
+    // Show matching entries and number them in descending order
+    entries.forEach(function (entry) {
+      entry.hidden = !visibleEntries.includes(entry);
+    });
+
+    visibleEntries.forEach(function (entry, index) {
+      entry.value = visibleEntries.length - index;
+    });
+  }
+
+  searchInput.addEventListener("input", filterEntries);
+  yearFilter.addEventListener("change", filterEntries);
+
+  filterEntries();
+});
+</script>
+
 </body>
 </html>
