@@ -343,7 +343,6 @@ main#content figure img {
     column-gap: 0;
     row-gap: 24px;
     width: 100%;
-  width: 28px;
   }
   .profile-sidebar {
     position: static !important;
