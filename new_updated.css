@@ -755,13 +755,3 @@ body.publications-page main#content #op-eds-china-indonesia ~ ol li > a:first-ch
   white-space: pre;
 }
 
-/* Continuous numbering for op-eds */
-main#content .opeds { counter-reset: oped; }
-main#content .opeds ol { list-style: none; padding-left: 3em; }
-main#content .opeds ol > li { counter-increment: oped; position: relative; }
-main#content .opeds ol > li::before {
-  content: counter(oped) ". ";
-  position: absolute;
-  right: 100%;
-  margin-right: 0.4em;
-}
