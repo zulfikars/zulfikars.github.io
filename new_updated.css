@@ -324,7 +324,6 @@ main#content figure img {
 .social-links a {
   display: inline-flex;
   flex: 0 0 28px;
-  width: 28px;
   height: 28px;
   align-items: center;
   justify-content: center;
@@ -344,6 +343,7 @@ main#content figure img {
     column-gap: 0;
     row-gap: 24px;
     width: 100%;
+  width: 28px;
   }
   .profile-sidebar {
     position: static !important;
@@ -753,4 +753,15 @@ header#banner.site-header nav.top-nav
 body.publications-page main#content #op-eds-china-indonesia ~ ol li > a:first-child::after {
   content: "\A";
   white-space: pre;
+}
+
+/* Continuous numbering for op-eds */
+main#content .opeds { counter-reset: oped; }
+main#content .opeds ol { list-style: none; padding-left: 3em; }
+main#content .opeds ol > li { counter-increment: oped; position: relative; }
+main#content .opeds ol > li::before {
+  content: counter(oped) ". ";
+  position: absolute;
+  right: 100%;
+  margin-right: 0.4em;
 }
