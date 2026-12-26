@@ -475,3 +475,15 @@ main#content h3[id] {
     scroll-behavior: auto;
   }
 }
+/* Highlight the current page */
+header#banner.site-header nav.top-nav a[aria-current="page"] {
+  color: #007dfa;
+  font-weight: 600;
+}
+
+/* Hover effect */
+header#banner.site-header nav.top-nav a:hover {
+  color: #007dfa;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
