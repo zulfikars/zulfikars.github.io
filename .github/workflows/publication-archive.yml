@@ -48,7 +48,7 @@ jobs:
           cp publication-archive.html _site/
 
       - name: Remove internal scripts
-        run: rm -rf _site/scripts _site/.github
+        run: sudo rm -rf _site/scripts _site/.github
 
       - name: Verify website files
         run: |
