@@ -224,6 +224,27 @@
       padding: 20px 0;
     }
 
+    /* Research hierarchy headings */
+
+    main#content .pub-research-heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: none;
+      letter-spacing: 0;
+      margin: 24px 0 10px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    main#content .pub-research-heading:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 12px;
+    }
+
+    /* Mobile responsiveness */
+
     @media (max-width: 700px) {
 
       .pub-filters {
@@ -244,13 +265,20 @@
 
     }
 
+    @media (prefers-color-scheme: dark) {
+
+      main#content .pub-research-heading {
+        color: #a7b5c8;
+        border-color: #404854;
+      }
+
+    }
+
   </style>
 
 </head>
 
-
 <body class="publications-page wide-content-page">
-
 
 <!-- MAIN NAVIGATION -->
 
@@ -266,7 +294,9 @@
 
     <ul>
 
-      <li><a href="index.html">Bio</a></li>
+      <li>
+        <a href="index.html">Bio</a>
+      </li>
 
       <li>
         <a href="publications.html" aria-current="page">
@@ -274,9 +304,13 @@
         </a>
       </li>
 
-      <li><a href="speakings.html">Speakings</a></li>
+      <li>
+        <a href="speakings.html">Speakings</a>
+      </li>
 
-      <li><a href="travels.html">Travels</a></li>
+      <li>
+        <a href="travels.html">Travels</a>
+      </li>
 
     </ul>
 
@@ -297,10 +331,11 @@
 
       <div class="pub-filters">
 
-        <input type="search"
-               id="pub-search"
-               placeholder="Search publications..."
-               aria-label="Search publications">
+        <input
+          type="search"
+          id="pub-search"
+          placeholder="Search publications..."
+          aria-label="Search publications">
 
         <select id="pub-year" aria-label="Publication year">
           <option value="">All years</option>
@@ -358,27 +393,19 @@ const CSV_URL =
 ========================================= */
 
 const preferredTypes = [
-
   "Book",
   "Book Chapter",
   "Journal Article",
   "Research Report",
   "Academic Thesis"
-
 ];
 
 const typeLabels = {
-
   "Book": "Books",
-
   "Book Chapter": "Book Chapters",
-
   "Journal Article": "Peer-Reviewed Articles",
-
   "Research Report": "Research Reports and Policy Papers",
-
   "Academic Thesis": "Academic Theses"
-
 };
 
 
@@ -477,19 +504,12 @@ let publications = [];
 let academicGroups = [];
 let themeGroups = [];
 
-
 const searchBox = document.getElementById("pub-search");
-
 const yearFilter = document.getElementById("pub-year");
-
 const typeFilter = document.getElementById("pub-type");
-
 const themeFilter = document.getElementById("pub-theme");
-
 const publisherFilter = document.getElementById("pub-publisher");
-
 const authorshipFilter = document.getElementById("pub-authorship");
-
 const results = document.getElementById("pub-results");
 
 
@@ -577,17 +597,11 @@ function createElement(tag, className, text) {
 function normalise(text) {
 
   return String(text || "")
-
     .toLowerCase()
-
     .normalize("NFD")
-
     .replace(/[\u0300-\u036f]/g, "")
-
     .replace(/[–—]/g, "-")
-
     .replace(/\s+/g, " ")
-
     .trim();
 
 }
@@ -596,9 +610,7 @@ function normalise(text) {
 function makeSlug(text) {
 
   return normalise(text)
-
     .replace(/[^a-z0-9]+/g, "-")
-
     .replace(/^-|-$/g, "");
 
 }
@@ -634,20 +646,15 @@ function isOped(p) {
 function classifyAuthorship(value) {
 
   const original = String(value || "").trim();
-
   const text = normalise(original);
 
   if (!text) return "Not specified";
 
-
   if (
 
     text === "not co-authored" ||
-
     text === "single-authored" ||
-
     text === "single authored" ||
-
     text === "sole author"
 
   ) {
@@ -656,11 +663,9 @@ function classifyAuthorship(value) {
 
   }
 
-
   if (
 
     text.includes("co-edited") ||
-
     /\beds\.?\)/i.test(original)
 
   ) {
@@ -669,15 +674,11 @@ function classifyAuthorship(value) {
 
   }
 
-
   if (
 
     text.includes("co-authored") ||
-
     text.includes("coauthored") ||
-
     /\bet\.?\s+al\b/i.test(original) ||
-
     /\band\b|&|;/i.test(original)
 
   ) {
@@ -686,18 +687,13 @@ function classifyAuthorship(value) {
 
   }
 
-
   const simplified = text.replace(/[.,]/g, "").trim();
-
 
   if (
 
     simplified === "muhammad zulfikar rakhmat" ||
-
     simplified === "rakhmat m" ||
-
     simplified === "rakhmat mz" ||
-
     simplified === "m z rakhmat"
 
   ) {
@@ -706,13 +702,9 @@ function classifyAuthorship(value) {
 
   }
 
-
   const commaCount = original
-
     .replace(/[,.\s]+$/, "")
-
     .split(",").length - 1;
-
 
   if (commaCount >= 2) {
 
@@ -732,18 +724,12 @@ function classifyAuthorship(value) {
 function standardisePublisher(publisher) {
 
   const key = normalise(publisher)
-
     .replace(/[–—-]/g, " ")
-
     .replace(/[.,]+$/, "")
-
     .replace(/\s+/g, " ")
-
     .trim();
 
-
   return publisherAliases[key] ||
-
     String(publisher || "").trim();
 
 }
@@ -756,13 +742,9 @@ function standardisePublisher(publisher) {
 function getThemes(publication) {
 
   const themes = publication.theme
-
     .split(";")
-
     .map(theme => theme.trim())
-
     .filter(Boolean);
-
 
   if (!themes.length && isOped(publication)) {
 
@@ -793,11 +775,8 @@ function dateValue(date) {
 
   const year = date.match(/\b\d{4}\b/);
 
-
   return year
-
     ? new Date(Number(year[0]), 0, 1).getTime()
-
     : 0;
 
 }
@@ -829,11 +808,8 @@ async function loadPublications() {
   try {
 
     const response = await fetch(CSV_URL, {
-
       cache: "no-store"
-
     });
-
 
     if (!response.ok) {
 
@@ -841,42 +817,27 @@ async function loadPublications() {
 
     }
 
-
     const rows = parseCSV(await response.text());
 
-
     const headers = rows.shift().map(h =>
-
       h.replace(/^\uFEFF/, "").trim().toLowerCase()
-
     );
 
-
     const authorHeader = headers.includes("authors")
-
       ? "authors"
-
       : "authorship";
-
 
     const fields = [
 
       "date",
-
       "title",
-
       authorHeader,
-
       "publisher",
-
       "type",
-
       "theme",
-
       "url"
 
     ];
-
 
     if (!fields.every(field => headers.includes(field))) {
 
@@ -884,11 +845,9 @@ async function loadPublications() {
 
     }
 
-
     publications = rows.map(row => {
 
       const p = {};
-
 
       fields.forEach(field => {
 
@@ -896,38 +855,29 @@ async function loadPublications() {
 
       });
 
-
       p.type = p.type || "Other Publications";
 
       if (isOped(p)) p.type = "Op-Ed";
-
 
       /* PRESERVE ACADEMIC AUTHOR NAMES */
 
       p.authorNames = p[authorHeader];
 
-
       /* CLASSIFY AUTHORSHIP */
 
       p.authorship = classifyAuthorship(p.authorNames);
 
-
       p.year = (p.date.match(/\b\d{4}\b/) || [""])[0];
-
 
       p.publisherGroup = standardisePublisher(p.publisher);
 
-
       p.themes = getThemes(p);
 
-
       p.primaryTheme = p.themes[0] || "";
-
 
       return p;
 
     }).filter(p => p.title);
-
 
     if (!publications.length) {
 
@@ -939,11 +889,8 @@ async function loadPublications() {
     /* STANDARDISE CAPITALISATION */
 
     const publishers = new Map();
-
     const themeNames = new Map();
-
     const typeNames = new Map();
-
 
     preferredTypes.forEach(type => {
 
@@ -951,12 +898,9 @@ async function loadPublications() {
 
     });
 
-
     publications.forEach(p => {
 
-
       const publisherKey = normalise(p.publisherGroup);
-
 
       if (!publishers.has(publisherKey)) {
 
@@ -965,7 +909,6 @@ async function loadPublications() {
       }
 
       p.publisherGroup = publishers.get(publisherKey);
-
 
       const typeKey = normalise(p.type);
 
@@ -976,7 +919,6 @@ async function loadPublications() {
       }
 
       p.type = typeNames.get(typeKey);
-
 
       p.themes = unique(p.themes.map(theme => {
 
@@ -992,7 +934,6 @@ async function loadPublications() {
 
       }));
 
-
       p.primaryTheme = p.themes[0] || "";
 
     });
@@ -1003,13 +944,10 @@ async function loadPublications() {
     const types = unique(
 
       publications
-
         .filter(p => !isOped(p))
-
         .map(p => p.type)
 
     );
-
 
     const academicTypes = [
 
@@ -1025,9 +963,7 @@ async function loadPublications() {
     const opedThemes = unique(
 
       publications
-
         .filter(isOped)
-
         .map(p => p.primaryTheme)
 
     );
@@ -1045,53 +981,33 @@ async function loadPublications() {
     /* POPULATE FILTERS */
 
     populateFilter(
-
       yearFilter,
-
       publications.map(p => p.year).sort().reverse(),
-
       "All years"
-
     );
 
     populateFilter(
-
       typeFilter,
-
       publications.map(p => p.type).sort(),
-
       "All types"
-
     );
 
     populateFilter(
-
       themeFilter,
-
       publications.flatMap(p => p.themes).sort(),
-
       "All themes"
-
     );
 
     populateFilter(
-
       publisherFilter,
-
       publications.map(p => p.publisherGroup).sort(),
-
       "All publishers"
-
     );
 
     populateFilter(
-
       authorshipFilter,
-
       publications.map(p => p.authorship).sort(),
-
       "All authorship"
-
     );
 
 
@@ -1105,15 +1021,11 @@ async function loadPublications() {
 
     openHashSection();
 
-
     console.log("TOTAL PUBLICATIONS:", publications.length);
 
     console.log(
-
       "TOTAL OP-EDS:",
-
       publications.filter(isOped).length
-
     );
 
   } catch (error) {
@@ -1123,13 +1035,9 @@ async function loadPublications() {
     results.replaceChildren(
 
       createElement(
-
         "p",
-
         "pub-status",
-
         "Unable to load publications. Please refresh the page."
-
       )
 
     );
@@ -1147,17 +1055,13 @@ function buildGroups(academicTypes, opedThemes) {
 
   const usedIDs = new Set(["op-eds"]);
 
-
   function categoryID(label, prefix) {
 
     const base = existingIDs[label] ||
-
       prefix + "-" + (makeSlug(label) || "category");
 
     let id = base;
-
     let suffix = 2;
-
 
     while (usedIDs.has(id)) {
 
@@ -1170,7 +1074,6 @@ function buildGroups(academicTypes, opedThemes) {
     return id;
 
   }
-
 
   academicGroups = academicTypes.map(type => ({
 
@@ -1190,9 +1093,7 @@ function buildGroups(academicTypes, opedThemes) {
     id: categoryID(theme, "op-eds"),
 
     entries: publications.filter(p =>
-
       isOped(p) && p.primaryTheme === theme
-
     )
 
   }));
@@ -1216,9 +1117,7 @@ function assignNumbers() {
 
   });
 
-
   let number = publications.filter(isOped).length;
-
 
   themeGroups.forEach(group => {
 
@@ -1241,7 +1140,6 @@ function publicationMatches(p) {
 
   const query = normalise(searchBox.value);
 
-
   const searchable = normalise([
 
     p.title,
@@ -1261,7 +1159,6 @@ function publicationMatches(p) {
     ...p.themes
 
   ].join(" "));
-
 
   return (
 
@@ -1317,7 +1214,6 @@ function createPublication(p) {
 
   const li = createElement("li", "pub-item");
 
-
   const number = createElement(
 
     "div",
@@ -1328,12 +1224,9 @@ function createPublication(p) {
 
   );
 
-
   const content = createElement("div");
 
-
   const title = createElement("div", "pub-title");
-
 
   if (/^https?:\/\//i.test(p.url)) {
 
@@ -1353,7 +1246,6 @@ function createPublication(p) {
 
   }
 
-
   const metadata = createElement(
 
     "div",
@@ -1361,9 +1253,7 @@ function createPublication(p) {
     "pub-meta",
 
     [p.publisher, p.date]
-
       .filter(Boolean)
-
       .join(" · ")
 
   );
@@ -1412,9 +1302,7 @@ function createPublication(p) {
 
   }
 
-
   li.append(number, content);
-
 
   return li;
 
@@ -1429,7 +1317,6 @@ function createSummary(label, count) {
 
   const summary = createElement("summary");
 
-
   summary.append(
 
     createElement("span", "pub-section-label", label),
@@ -1437,7 +1324,6 @@ function createSummary(label, count) {
     createElement("span", "pub-count", count)
 
   );
-
 
   return summary;
 
@@ -1452,9 +1338,7 @@ function createSection(group, parent) {
 
   const visible = group.entries.filter(publicationMatches);
 
-
   if (!visible.length) return;
-
 
   const section = createElement("details", "pub-section");
 
@@ -1462,13 +1346,11 @@ function createSection(group, parent) {
 
   section.open = filtersActive();
 
-
   const count = filtersActive()
 
     ? visible.length + " / " + group.entries.length
 
     : group.entries.length;
-
 
   section.append(
 
@@ -1476,9 +1358,7 @@ function createSection(group, parent) {
 
   );
 
-
   const list = createElement("ol", "pub-list");
-
 
   const more = createElement(
 
@@ -1492,9 +1372,7 @@ function createSection(group, parent) {
 
   more.type = "button";
 
-
   let displayed = 0;
-
 
   function showMore() {
 
@@ -1510,15 +1388,11 @@ function createSection(group, parent) {
 
   }
 
-
   more.addEventListener("click", showMore);
-
 
   section.append(list, more);
 
-
   showMore();
-
 
   parent.append(section);
 
@@ -1532,6 +1406,69 @@ function createSection(group, parent) {
 function renderPublications() {
 
   results.replaceChildren();
+
+
+  /* RESEARCH HIERARCHY */
+
+  const researchSections = [
+
+    {
+      label: "Core Research",
+
+      themes: [
+
+        "China-Indonesia Relations",
+
+        "Indonesia-MENA Relations",
+
+        "China-MENA Relations"
+
+      ]
+    },
+
+    {
+      label: "Complementary Research",
+
+      themes: [
+
+        "The Global Politics of Indonesia's Energy Transition and Green Industrial Policy"
+
+      ]
+    },
+
+    {
+      label: "Broader Writings",
+
+      themes: [
+
+        "Disability and Inclusion in Indonesia",
+
+        "Socioeconomic and Humanitarian Affairs"
+
+      ]
+    }
+
+  ];
+
+  const preferredThemes = researchSections
+    .flatMap(section => section.themes);
+
+
+  function themeOrder(label) {
+
+    const index = preferredThemes.indexOf(label);
+
+    return index === -1 ? preferredThemes.length : index;
+
+  }
+
+  themeGroups.sort((a, b) =>
+
+    themeOrder(a.label) - themeOrder(b.label)
+
+  );
+
+  assignNumbers();
 
 
   /* ACADEMIC PUBLICATIONS */
@@ -1549,7 +1486,6 @@ function renderPublications() {
 
   const matchingOpeds = opeds.filter(publicationMatches);
 
-
   if (matchingOpeds.length) {
 
     const section = createElement("details", "pub-section");
@@ -1558,20 +1494,17 @@ function renderPublications() {
 
     section.open = true;
 
-
     const count = filtersActive()
 
       ? matchingOpeds.length + " / " + opeds.length
 
       : opeds.length;
 
-
     section.append(
 
       createSummary("Op-Eds and Commentaries", count)
 
     );
-
 
     const nested = createElement("div", "pub-subsections");
 
@@ -1599,16 +1532,55 @@ function renderPublications() {
     } else {
 
 
-      /* DEFAULT: DISPLAY EACH PUBLICATION ONCE */
+      /* DISPLAY RESEARCH HIERARCHY */
 
-      themeGroups.forEach(group => {
+      researchSections.forEach(function(research, index) {
 
-        createSection(group, nested);
+        const groups = themeGroups.filter(function(group) {
+
+          const belongsToSection =
+
+            research.themes.includes(group.label) ||
+
+            (
+
+              index === researchSections.length - 1 &&
+
+              !preferredThemes.includes(group.label)
+
+            );
+
+          return belongsToSection &&
+
+            group.entries.some(publicationMatches);
+
+        });
+
+        if (!groups.length) return;
+
+        nested.append(
+
+          createElement(
+
+            "h3",
+
+            "pub-research-heading",
+
+            research.label
+
+          )
+
+        );
+
+        groups.forEach(group => {
+
+          createSection(group, nested);
+
+        });
 
       });
 
     }
-
 
     section.append(nested);
 
@@ -1620,7 +1592,6 @@ function renderPublications() {
   /* TOTAL NUMBER OF PUBLICATIONS */
 
   const matching = publications.filter(publicationMatches).length;
-
 
   if (!matching) {
 
@@ -1639,7 +1610,6 @@ function renderPublications() {
     );
 
   }
-
 
   results.append(
 
@@ -1668,7 +1638,6 @@ function renderPublications() {
 
 searchBox.addEventListener("input", renderPublications);
 
-
 [
 
   yearFilter,
@@ -1696,17 +1665,13 @@ function openHashSection() {
 
   const id = location.hash.slice(1);
 
-
   if (!id) return;
 
-
   let section = document.getElementById(id);
-
 
   if (!section && publications.length && filtersActive()) {
 
     searchBox.value = "";
-
 
     [
 
@@ -1722,20 +1687,15 @@ function openHashSection() {
 
     ].forEach(filter => filter.value = "");
 
-
     renderPublications();
-
 
     section = document.getElementById(id);
 
   }
 
-
   if (!section) return;
 
-
   let node = section;
-
 
   while (node) {
 
@@ -1745,7 +1705,6 @@ function openHashSection() {
 
   }
 
-
   section.scrollIntoView({
 
     block: "start"
@@ -1753,7 +1712,6 @@ function openHashSection() {
   });
 
 }
-
 
 window.addEventListener("hashchange", openHashSection);
 
