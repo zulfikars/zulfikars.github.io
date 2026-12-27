@@ -6,28 +6,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description"
-        content="Publications by Dr. Muhammad Zulfikar Rakhmat, including books, academic articles, research reports and op-eds.">
-
   <title>Publications | Dr. Muhammad Zulfikar Rakhmat</title>
+
+  <meta name="description" content="Explore publications by Dr. Muhammad Zulfikar Rakhmat, including books, peer-reviewed articles, research reports, policy papers, op-eds and commentaries.">
+
+  <meta name="author" content="Muhammad Zulfikar Rakhmat">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://zulfikars.com/publications.html">
+
+  <!-- SOCIAL SHARING METADATA -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Publications | Dr. Muhammad Zulfikar Rakhmat">
+  <meta property="og:description" content="Explore publications by Dr. Muhammad Zulfikar Rakhmat, including books, peer-reviewed articles, research reports, policy papers, op-eds and commentaries.">
+  <meta property="og:url" content="https://zulfikars.com/publications.html">
+  <meta property="og:image" content="https://zulfikars.com/profile.jpg">
+  <meta property="og:image:alt" content="Profile photo of Dr. Muhammad Zulfikar Rakhmat">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Publications | Dr. Muhammad Zulfikar Rakhmat">
+  <meta name="twitter:description" content="Explore publications by Dr. Muhammad Zulfikar Rakhmat, including books, peer-reviewed articles, research reports, policy papers, op-eds and commentaries.">
+  <meta name="twitter:image" content="https://zulfikars.com/profile.jpg">
+
+  <!-- FONTS AND STYLESHEET -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <link href="new_updated.css?v=0ecaeae" rel="stylesheet">
   <link href="/site.webmanifest" rel="manifest">
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-73915981-3"></script>
+  <!-- PUBLICATION COLLECTION STRUCTURED DATA -->
 
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "UA-73915981-3");
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://zulfikars.com/publications.html#collection",
+    "url": "https://zulfikars.com/publications.html",
+    "name": "Publications | Dr. Muhammad Zulfikar Rakhmat",
+    "description": "Explore publications by Dr. Muhammad Zulfikar Rakhmat, including books, peer-reviewed articles, research reports, policy papers, op-eds and commentaries.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://zulfikars.com/#website",
+      "url": "https://zulfikars.com/",
+      "name": "Dr. Muhammad Zulfikar Rakhmat | Personal Website"
+    },
+    "about": {
+      "@type": "Person",
+      "@id": "https://zulfikars.com/#person",
+      "name": "Muhammad Zulfikar Rakhmat",
+      "url": "https://zulfikars.com/"
+    }
+  }
   </script>
+
+  <!-- PUBLICATIONS PAGE STYLING -->
 
   <style>
 
@@ -224,7 +262,7 @@
       padding: 20px 0;
     }
 
-    /* Research hierarchy headings */
+    /* RESEARCH HIERARCHY HEADINGS */
 
     main#content .pub-research-heading {
       font-size: 16px;
@@ -243,7 +281,7 @@
       margin-top: 12px;
     }
 
-    /* Mobile responsiveness */
+    /* MOBILE RESPONSIVENESS */
 
     @media (max-width: 700px) {
 
@@ -264,6 +302,8 @@
       }
 
     }
+
+    /* DARK MODE */
 
     @media (prefers-color-scheme: dark) {
 
@@ -360,7 +400,9 @@
       </div>
 
       <div id="pub-results">
-        <p class="pub-status">Loading publications...</p>
+        <p class="pub-status" role="status">
+          Loading publications...
+        </p>
       </div>
 
       <noscript>
@@ -437,14 +479,23 @@ const existingIDs = {
   "Energy Transition and Green Industrial Policy":
     "op-eds-energy-transition",
 
+  "The Global Politics of Indonesia's Energy Transition and Green Industrial Policy":
+    "op-eds-energy-transition",
+
   "Disability and Social Inclusion":
+    "op-eds-disability-indonesia",
+
+  "Disability and Inclusion in Indonesia":
     "op-eds-disability-indonesia",
 
   "Socioeconomic Affairs in Indonesia":
     "writing-socio-economic-indonesia",
 
   "Muslim and Humanitarian Affairs":
-    "writing-muslim-affairs"
+    "writing-muslim-affairs",
+
+  "Socioeconomic and Humanitarian Affairs":
+    "writing-socio-economic-indonesia"
 
 };
 
@@ -1015,8 +1066,6 @@ async function loadPublications() {
 
     buildGroups(academicTypes, opedThemes);
 
-    assignNumbers();
-
     renderPublications();
 
     openHashSection();
@@ -1032,15 +1081,15 @@ async function loadPublications() {
 
     console.error(error);
 
-    results.replaceChildren(
-
-      createElement(
-        "p",
-        "pub-status",
-        "Unable to load publications. Please refresh the page."
-      )
-
+    const message = createElement(
+      "p",
+      "pub-status",
+      "Unable to load publications. Please refresh the page."
     );
+
+    message.setAttribute("role", "status");
+
+    results.replaceChildren(message);
 
   }
 
@@ -1057,7 +1106,11 @@ function buildGroups(academicTypes, opedThemes) {
 
   function categoryID(label, prefix) {
 
-    const base = existingIDs[label] ||
+    const matchedLabel = Object.keys(existingIDs).find(key =>
+      normalise(key) === normalise(label)
+    );
+
+    const base = existingIDs[matchedLabel] ||
       prefix + "-" + (makeSlug(label) || "category");
 
     let id = base;
@@ -1413,6 +1466,7 @@ function renderPublications() {
   const researchSections = [
 
     {
+
       label: "Core Research",
 
       themes: [
@@ -1424,9 +1478,11 @@ function renderPublications() {
         "China-MENA Relations"
 
       ]
+
     },
 
     {
+
       label: "Complementary Research",
 
       themes: [
@@ -1434,9 +1490,11 @@ function renderPublications() {
         "The Global Politics of Indonesia's Energy Transition and Green Industrial Policy"
 
       ]
+
     },
 
     {
+
       label: "Broader Writings",
 
       themes: [
@@ -1446,6 +1504,7 @@ function renderPublications() {
         "Socioeconomic and Humanitarian Affairs"
 
       ]
+
     }
 
   ];
@@ -1453,10 +1512,12 @@ function renderPublications() {
   const preferredThemes = researchSections
     .flatMap(section => section.themes);
 
+  const preferredThemeKeys = preferredThemes.map(normalise);
+
 
   function themeOrder(label) {
 
-    const index = preferredThemes.indexOf(label);
+    const index = preferredThemeKeys.indexOf(normalise(label));
 
     return index === -1 ? preferredThemes.length : index;
 
@@ -1522,9 +1583,7 @@ function renderPublications() {
         id: "selected-theme-results",
 
         entries: opeds.filter(p =>
-
           p.themes.includes(selectedTheme)
-
         )
 
       }, nested);
@@ -1540,13 +1599,15 @@ function renderPublications() {
 
           const belongsToSection =
 
-            research.themes.includes(group.label) ||
+            research.themes.some(theme =>
+              normalise(theme) === normalise(group.label)
+            ) ||
 
             (
 
               index === researchSections.length - 1 &&
 
-              !preferredThemes.includes(group.label)
+              !preferredThemeKeys.includes(normalise(group.label))
 
             );
 
@@ -1667,7 +1728,37 @@ function openHashSection() {
 
   if (!id) return;
 
-  let section = document.getElementById(id);
+  /*
+    Preserve legacy bookmarks and bookmarks
+    generated before research themes were renamed.
+  */
+
+  const hashAliases = {
+
+    "op-eds-the-global-politics-of-indonesia-s-energy-transition-and-green-industrial-policy":
+      "op-eds-energy-transition",
+
+    "op-eds-disability-and-inclusion-in-indonesia":
+      "op-eds-disability-indonesia",
+
+    "op-eds-socioeconomic-and-humanitarian-affairs":
+      "writing-socio-economic-indonesia",
+
+    "writing-muslim-affairs":
+      "writing-socio-economic-indonesia"
+
+  };
+
+
+  function findSection() {
+
+    return document.getElementById(id) ||
+
+      document.getElementById(hashAliases[id] || id);
+
+  }
+
+  let section = findSection();
 
   if (!section && publications.length && filtersActive()) {
 
@@ -1689,7 +1780,7 @@ function openHashSection() {
 
     renderPublications();
 
-    section = document.getElementById(id);
+    section = findSection();
 
   }
 
