@@ -359,7 +359,7 @@ def render(records):
 <header class="site-header" id="banner">
 
   <h2>
-    <a href="index.html">
+    <a href="/">
       Dr. Muhammad <strong>Zulfikar</strong> Rakhmat
     </a>
   </h2>
@@ -367,7 +367,7 @@ def render(records):
   <nav class="top-nav" aria-label="Main navigation">
 
     <ul>
-      <li><a href="index.html">Bio</a></li>
+      <li><a href="/">Bio</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="speakings.html">Speakings</a></li>
       <li><a href="travels.html">Travels</a></li>
