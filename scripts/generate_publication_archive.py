@@ -369,7 +369,7 @@ def render(records):
     <ul>
       <li><a href="/">Bio</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="speakings.html">Speakings</a></li>
+      <li><a href="speaking.html">Speaking</a></li>
       <li><a href="travels.html">Travels</a></li>
     </ul>
 
