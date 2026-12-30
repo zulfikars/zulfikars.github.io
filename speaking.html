@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Speaking Engagements | Dr. Muhammad Zulfikar Rakhmat">
   <meta property="og:description" content="Explore the speaking engagements, lectures, conference presentations, policy dialogues and expert discussions of Dr. Muhammad Zulfikar Rakhmat.">
-  <meta property="og:url" content="https://zulfikars.com/speakings.html">
+  <meta property="og:url" content="https://zulfikars.com/speaking.html">
   <meta property="og:image" content="https://zulfikars.com/profile.jpg">
   <meta property="og:image:alt" content="Profile photo of Dr. Muhammad Zulfikar Rakhmat">
 
@@ -32,24 +32,21 @@
   <!-- FONTS AND STYLESHEET -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <link href="new_updated.css" rel="stylesheet">
-
   <link href="/site.webmanifest" rel="manifest">
 
-
-  <!-- SPEAKING ENGAGEMENTS STRUCTURED DATA -->
+  <!-- STRUCTURED DATA -->
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": "https://zulfikars.com/speakings.html#collection",
-    "url": "https://zulfikars.com/speakings.html",
+    "@id": "https://zulfikars.com/speaking.html#collection",
+    "url": "https://zulfikars.com/speaking.html",
     "name": "Speaking Engagements | Dr. Muhammad Zulfikar Rakhmat",
     "description": "Explore the speaking engagements, lectures, conference presentations, policy dialogues and expert discussions of Dr. Muhammad Zulfikar Rakhmat.",
     "inLanguage": "en",
@@ -67,7 +64,6 @@
     }
   }
   </script>
-
 
   <!-- SPEAKING PAGE STYLING -->
 
@@ -162,7 +158,6 @@
       margin-top: 7px;
     }
 
-
     /* MOBILE RESPONSIVENESS */
 
     @media(max-width:700px) {
@@ -191,20 +186,16 @@
 
 </head>
 
-
 <body class="speakings-page wide-content-page">
-
 
 <!-- MAIN NAVIGATION -->
 
 <header class="site-header" id="banner">
 
   <h2>
-
     <a href="/">
       Dr. Muhammad <strong>Zulfikar</strong> Rakhmat
     </a>
-
   </h2>
 
   <nav class="top-nav" aria-label="Main navigation">
@@ -220,8 +211,8 @@
       </li>
 
       <li>
-        <a href="speakings.html" aria-current="page">
-          Speakings
+        <a href="speaking.html" aria-current="page">
+          Speaking
         </a>
       </li>
 
@@ -235,7 +226,6 @@
 
 </header>
 
-
 <!-- SPEAKING ENGAGEMENTS DATABASE -->
 
 <div class="page-layout wide-content-page">
@@ -243,7 +233,6 @@
   <main id="content">
 
     <h3 id="Public speaking">Speaking Engagements</h3>
-
 
     <!-- SEARCH AND FILTERS -->
 
@@ -276,13 +265,11 @@
 
     </div>
 
-
     <!-- LOADING STATUS -->
 
     <p id="speaking-status" role="status">
       Loading speaking engagements…
     </p>
-
 
     <!-- SPEAKING LIST -->
 
@@ -294,45 +281,30 @@
 
   </main>
 
-
   <footer id="footer">
     © zulfikars.com.
   </footer>
 
 </div>
 
-
 <script>
 
 document.addEventListener("DOMContentLoaded", async function () {
 
-
-  /* =========================================
-     GOOGLE SHEETS CONNECTION
-  ========================================= */
+  /* GOOGLE SHEETS CONNECTION */
 
   const csvUrl =
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAjFV_KDPmZBMyuVmO5q6bEOp8QLGGpNjnbNCEMGpBsa8zboSTstznrie-DL6Y4_W5J_aYzVb53T2s/pub?gid=304619933&single=true&output=csv";
 
-
-  /* =========================================
-     PAGE ELEMENTS
-  ========================================= */
+  /* PAGE ELEMENTS */
 
   const search = document.getElementById("speaking-search");
-
   const year = document.getElementById("speaking-year");
-
   const type = document.getElementById("speaking-type");
-
   const list = document.getElementById("speaking-list");
-
   const status = document.getElementById("speaking-status");
 
-
-  /* =========================================
-     GENERAL HELPERS
-  ========================================= */
+  /* GENERAL HELPERS */
 
   const clean = value =>
     String(value ?? "").trim();
@@ -344,26 +316,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     String(value).toLowerCase().normalize("NFKC");
 
   let items = [];
-
   let loaded = false;
 
-
-  /* =========================================
-     STATUS MESSAGES
-  ========================================= */
+  /* STATUS MESSAGES */
 
   function message(text) {
-
     status.textContent = text;
-
     status.hidden = !text;
-
   }
 
-
-  /* =========================================
-     POPULATE FILTER OPTIONS
-  ========================================= */
+  /* POPULATE FILTER OPTIONS */
 
   function options(select, values, numeric) {
 
@@ -382,10 +344,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   }
 
-
-  /* =========================================
-     SEARCH, FILTERING AND REVERSE NUMBERING
-  ========================================= */
+  /* SEARCH, FILTERING AND REVERSE NUMBERING */
 
   function filter() {
 
@@ -409,9 +368,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const shown = new Set(visible);
 
     items.forEach(item => {
-
       item.node.hidden = !shown.has(item);
-
     });
 
     visible.forEach((item,index) => {
@@ -421,9 +378,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       item.node.value = n;
 
       if (item.number) {
-
         item.number.textContent = n;
-
       }
 
     });
@@ -444,10 +399,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   }
 
-
-  /* =========================================
-     CSV PARSER
-  ========================================= */
+  /* CSV PARSER */
 
   function parseCSV(text) {
 
@@ -456,9 +408,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const rows = [];
 
     let row = [];
-
     let field = "";
-
     let quoted = false;
 
     for (let i = 0; i < text.length; i++) {
@@ -468,7 +418,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       if (ch === '"' && quoted && text[i+1] === '"') {
 
         field += '"';
-
         i++;
 
       } else if (ch === '"') {
@@ -478,27 +427,21 @@ document.addEventListener("DOMContentLoaded", async function () {
       } else if (ch === ',' && !quoted) {
 
         row.push(field);
-
         field = "";
 
       } else if ((ch === '\n' || ch === '\r') && !quoted) {
 
         if (ch === '\r' && text[i+1] === '\n') {
-
           i++;
-
         }
 
         row.push(field);
 
         if (row.some(v => clean(v))) {
-
           rows.push(row);
-
         }
 
         row = [];
-
         field = "";
 
       } else {
@@ -510,76 +453,52 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     if (quoted) {
-
       throw new Error("Incomplete CSV");
-
     }
 
     row.push(field);
 
     if (row.some(v => clean(v))) {
-
       rows.push(row);
-
     }
 
     return rows;
 
   }
 
-
-  /* =========================================
-     CREATE HTML ELEMENTS
-  ========================================= */
+  /* CREATE HTML ELEMENTS */
 
   function element(tag, className, text) {
 
     const el = document.createElement(tag);
 
     if (className) {
-
       el.className = className;
-
     }
 
     if (text) {
-
       el.textContent = text;
-
     }
 
     return el;
 
   }
 
-
-  /* =========================================
-     INDIVIDUAL SPEAKING ENGAGEMENT DESIGN
-  ========================================= */
+  /* INDIVIDUAL SPEAKING ENGAGEMENT DESIGN */
 
   function makeItem(row) {
 
     const [
-
       date,
-
       title,
-
       event,
-
       organiser,
-
       city,
-
       country,
-
       kind
-
     ] = row.map(clean);
 
-
     const node = element("li", "speaking-item");
-
 
     /* REVERSE NUMBERING */
 
@@ -587,27 +506,22 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     number.setAttribute("aria-hidden", "true");
 
-
     /* TITLE, EVENT, ORGANISER AND DATE */
 
     const main = element("div", "speaking-main");
 
     main.append(
-
       element(
         "div",
         "speaking-title",
         title || event || "Speaking engagement"
       )
-
     );
 
     if (event && event !== title) {
 
       main.append(
-
         element("div", "speaking-meta", event)
-
       );
 
     }
@@ -615,9 +529,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (organiser) {
 
       main.append(
-
         element("div", "speaking-meta", organiser)
-
       );
 
     }
@@ -625,13 +537,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (date) {
 
       main.append(
-
         element("div", "speaking-date", date)
-
       );
 
     }
-
 
     /* EVENT TYPE AND LOCATION */
 
@@ -640,122 +549,79 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (kind) {
 
       side.append(
-
         element("span", "speaking-type", kind)
-
       );
 
     }
 
     const location = [city,country]
-
       .filter(Boolean)
-
       .join(", ");
 
     if (location) {
 
       side.append(
-
         element("div", "speaking-location", location)
-
       );
 
     }
 
-
-    /* COMBINE ENGAGEMENT INFORMATION */
-
     node.append(number, main, side);
 
     return {
-
       node,
-
       number,
-
       year: getYear(date),
-
       type: kind || "",
-
       searchable: normal(row.join(" "))
-
     };
 
   }
 
-
-  /* =========================================
-     SEARCH AND FILTER EVENTS
-  ========================================= */
+  /* SEARCH AND FILTER EVENTS */
 
   options(year, items.map(x => x.year), true);
 
   search.addEventListener("input", filter);
-
   year.addEventListener("change", filter);
-
   type.addEventListener("change", filter);
 
   filter();
 
-
-  /* =========================================
-     CONNECTION TIMEOUT
-  ========================================= */
+  /* CONNECTION TIMEOUT */
 
   const controller = new AbortController();
 
   const timeout = setTimeout(
-
     () => controller.abort(),
-
     12000
-
   );
 
-
-  /* =========================================
-     LOAD SPEAKING ENGAGEMENTS
-  ========================================= */
+  /* LOAD SPEAKING ENGAGEMENTS */
 
   try {
 
     const response = await fetch(csvUrl, {
-
       signal: controller.signal,
-
       cache: "no-store"
-
     });
 
     if (!response.ok) {
-
       throw new Error("Spreadsheet HTTP " + response.status);
-
     }
 
     const rows = parseCSV(await response.text());
 
-
     /* VALIDATE SHEET COLUMNS */
 
     const expected = [
-
       "date",
-
       "title",
-
       "event",
-
       "organiser",
-
       "city",
-
       "country",
-
       "type"
-
     ];
 
     if (
@@ -763,9 +629,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       !rows.length ||
 
       !expected.every(
-
         (name,i) => normal(clean(rows[0][i])) === name
-
       )
 
     ) {
@@ -774,70 +638,50 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
-
     /* REMOVE EMPTY ROWS */
 
     const data = rows.slice(1).filter(
-
       row => clean(row[0]) || clean(row[1])
-
     );
 
     if (data.some(row => row.length !== 7)) {
-
       throw new Error("Invalid sheet records");
-
     }
-
 
     /* GENERATE COMPLETE SPEAKING LIST */
 
     const nextItems = data.map(makeItem);
 
     list.replaceChildren(
-
       ...nextItems.map(item => item.node)
-
     );
 
     list.classList.add("sheet-loaded");
-
     list.start = nextItems.length;
 
     items = nextItems;
 
-
     /* GENERATE FILTER OPTIONS */
 
     options(year, items.map(x => x.year), true);
-
     options(type, items.map(x => x.type), false);
-
 
     /* ENABLE SEARCH AND FILTERS */
 
     search.disabled = false;
-
     year.disabled = false;
-
     type.disabled = false;
 
     loaded = true;
 
     filter();
 
-
   } catch(error) {
-
-
-    /* CONNECTION ERROR HANDLING */
 
     console.error("Speaking list:", error);
 
     message(
-
       "Speaking engagements could not be loaded. Please refresh the page to try again."
-
     );
 
   } finally {
@@ -851,5 +695,4 @@ document.addEventListener("DOMContentLoaded", async function () {
 </script>
 
 </body>
-
 </html>
