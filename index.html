@@ -1,50 +1,124 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Dr. Muhammad Zulfikar Rakhmat | Personal Website</title>
-
-  <meta name="description" content="Researcher specialising in Indonesia's relations with China and the Middle East, and the global politics of Indonesia's energy transition and green industrial policy.">
-
+  <meta name="description" content="Researcher specialising in Indonesia's relations with China and the Middle East, international political economy, foreign influence, and the global politics of Indonesia's energy transition and green industrial policy.">
   <meta name="author" content="Muhammad Zulfikar Rakhmat">
   <meta name="robots" content="index, follow">
-
   <link rel="canonical" href="https://zulfikars.com/">
-
-
-  <!-- SOCIAL SHARING METADATA -->
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Dr. Muhammad Zulfikar Rakhmat | Personal Website">
-  <meta property="og:description" content="Researcher specialising in Indonesia's relations with China and the Middle East, and the global politics of Indonesia's energy transition and green industrial policy.">
+  <meta property="og:description" content="Researcher specialising in Indonesia's relations with China and the Middle East, international political economy, foreign influence, and the global politics of Indonesia's energy transition and green industrial policy.">
   <meta property="og:url" content="https://zulfikars.com/">
   <meta property="og:image" content="https://zulfikars.com/profile.jpg">
   <meta property="og:image:alt" content="Profile photo of Dr. Muhammad Zulfikar Rakhmat">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Dr. Muhammad Zulfikar Rakhmat | Personal Website">
-  <meta name="twitter:description" content="Researcher specialising in Indonesia's relations with China and the Middle East, and the global politics of Indonesia's energy transition and green industrial policy.">
+  <meta name="twitter:description" content="Researcher specialising in Indonesia's relations with China and the Middle East, international political economy, foreign influence, and green industrial policy.">
   <meta name="twitter:image" content="https://zulfikars.com/profile.jpg">
 
-
-  <!-- FONTS AND STYLESHEET -->
-
   <link href="https://fonts.googleapis.com" rel="preconnect">
-
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-
   <link href="new_updated.css?v=377d0f6" rel="stylesheet">
-
   <link href="/site.webmanifest" rel="manifest">
 
+  <!-- Homepage-only CSS -->
 
-  <!-- ENHANCED ACADEMIC PROFILE STRUCTURED DATA -->
+  <style>
+    .home-page #content {
+      min-width: 0;
+    }
+
+    .home-page .home-focus {
+      margin: 0 0 1.25rem;
+      line-height: 1.55;
+    }
+
+    .home-page .home-focus p {
+      margin: 0.15rem 0;
+    }
+
+    .home-page .focus-regions {
+      font-weight: 600;
+    }
+
+    .home-page .focus-themes {
+      font-weight: 400;
+    }
+
+    .home-page .home-section {
+      margin-top: 1.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(127, 127, 127, 0.28);
+      scroll-margin-top: 1rem;
+    }
+
+    .home-page .home-section h2 {
+      font-family: inherit;
+      font-size: 1.2em;
+      line-height: 1.35;
+      font-weight: 600;
+      margin: 0 0 0.8rem;
+    }
+
+    .home-page .home-section p {
+      margin: 0 0 0.8rem;
+    }
+
+    .home-page .home-detail-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .home-page .home-detail-list li {
+      padding: 0;
+      margin: 0 0 0.95rem;
+      line-height: inherit;
+    }
+
+    .home-page .home-detail-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .home-page .detail-name {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.14rem;
+    }
+
+    .home-page .detail-description {
+      display: block;
+    }
+
+    .home-page .home-year {
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .home-page .top-nav ul {
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .home-page .home-section {
+        margin-top: 1.35rem;
+        padding-top: 1rem;
+      }
+
+      .home-page .home-focus {
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+
+  <!-- Academic profile structured data -->
 
   <script type="application/ld+json">
   {
@@ -54,8 +128,7 @@
     "url": "https://zulfikars.com/",
     "name": "Dr. Muhammad Zulfikar Rakhmat | Personal Website",
     "inLanguage": "en",
-    "description": "Personal website of Dr. Muhammad Zulfikar Rakhmat, a researcher specialising in Indonesia's relations with China and the Middle East, and the global politics of Indonesia's energy transition and green industrial policy.",
-
+    "description": "Personal website of Dr. Muhammad Zulfikar Rakhmat, a researcher specialising in Indonesia's relations with China and the Middle East, international political economy, foreign influence, and the global politics of Indonesia's energy transition and green industrial policy.",
     "isPartOf": {
       "@type": "WebSite",
       "@id": "https://zulfikars.com/#website",
@@ -66,33 +139,25 @@
         "@id": "https://zulfikars.com/#person"
       }
     },
-
     "mainEntity": {
-
       "@type": "Person",
       "@id": "https://zulfikars.com/#person",
-
       "name": "Muhammad Zulfikar Rakhmat",
       "honorificPrefix": "Dr.",
       "url": "https://zulfikars.com/",
       "image": "https://zulfikars.com/profile.jpg",
-
-      "description": "Researcher specialising in Indonesia's relations with China and the Middle East, and the global politics of Indonesia's energy transition and green industrial policy.",
-
+      "description": "Researcher specialising in Indonesia's relations with China and the Middle East, international political economy, foreign influence, and energy transition and green industrial policy.",
       "jobTitle": [
         "Researcher",
         "Director of the China-Indonesia Desk and Indonesia-MENA Desk"
       ],
-
       "worksFor": {
         "@type": "Organization",
         "name": "Center of Economic and Law Studies (CELIOS)",
         "alternateName": "CELIOS",
         "url": "https://celios.co.id/"
       },
-
       "affiliation": [
-
         {
           "@type": "Organization",
           "name": "Middle East Institute",
@@ -103,33 +168,25 @@
             "url": "https://www.nus.edu.sg/"
           }
         },
-
         {
           "@type": "CollegeOrUniversity",
           "name": "Busan University of Foreign Studies",
           "url": "https://www.bufs.ac.kr/"
         }
-
       ],
-
       "alumniOf": [
-
         {
           "@type": "CollegeOrUniversity",
           "name": "Qatar University",
           "url": "https://www.qu.edu.qa/"
         },
-
         {
           "@type": "CollegeOrUniversity",
           "name": "The University of Manchester",
           "url": "https://www.manchester.ac.uk/"
         }
-
       ],
-
       "hasCredential": [
-
         {
           "@type": "EducationalOccupationalCredential",
           "name": "Bachelor of Arts in International Affairs",
@@ -141,7 +198,6 @@
             "url": "https://www.qu.edu.qa/"
           }
         },
-
         {
           "@type": "EducationalOccupationalCredential",
           "name": "Master of Arts in International Politics",
@@ -152,7 +208,6 @@
             "url": "https://www.manchester.ac.uk/"
           }
         },
-
         {
           "@type": "EducationalOccupationalCredential",
           "name": "Doctor of Philosophy in Politics",
@@ -163,11 +218,8 @@
             "url": "https://www.manchester.ac.uk/"
           }
         }
-
       ],
-
       "knowsAbout": [
-
         "Indonesia-China relations",
         "Indonesia-Middle East relations",
         "China-Middle East relations",
@@ -176,203 +228,473 @@
         "International investment and development",
         "Chinese investment in Indonesia",
         "Foreign influence and soft power",
+        "Foreign information manipulation and interference",
         "The global politics of Indonesia's energy transition",
         "Green industrial policy in Indonesia",
         "Critical minerals governance",
         "International energy cooperation"
-
       ],
-
       "sameAs": [
-
         "https://www.linkedin.com/in/muhzulfikar/",
         "https://medium.com/@zulfikars",
         "https://mei.nus.edu.sg/members/muhammad-zulfikar-rakhmat/",
         "https://gulfif.org/authors/dr-muhammad-zulfikar-rakhmat/"
-
       ],
-
       "mainEntityOfPage": {
         "@id": "https://zulfikars.com/#profile"
       }
-
     }
-
   }
   </script>
 
 </head>
 
+<body class="home-page">
 
-<body>
+  <!-- WEBSITE HEADER -->
 
+  <header class="site-header" id="banner">
 
-<!-- WEBSITE HEADER -->
+    <h2>
+      <a href="/">
+        Dr. Muhammad <strong>Zulfikar</strong> Rakhmat
+      </a>
+    </h2>
 
-<header class="site-header" id="banner">
+    <nav class="top-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="speakings.html">Speaking &amp; Media Engagements</a></li>
+        <li><a href="travels.html">Travels</a></li>
+      </ul>
+    </nav>
 
-  <h2>
+  </header>
 
-    <a href="/">
-      Dr. Muhammad <strong>Zulfikar</strong> Rakhmat
-    </a>
+  <div class="page-layout">
 
-  </h2>
+    <!-- PROFILE PHOTO AND SOCIAL LINKS -->
 
-  <nav class="top-nav" aria-label="Main navigation">
+    <aside aria-label="Profile and social links" class="profile-sidebar">
 
-    <ul>
-
-      <li>
-        <a href="/" aria-current="page">Bio</a>
-      </li>
-
-      <li>
-        <a href="publications.html">Publications</a>
-      </li>
-
-      <li>
-        <a href="speakings.html">Speakings</a>
-      </li>
-
-      <li>
-        <a href="travels.html">Travels</a>
-      </li>
-
-    </ul>
-
-  </nav>
-
-</header>
-
-
-<!-- MAIN PAGE LAYOUT -->
-
-<div class="page-layout">
-
-
-  <!-- PROFILE SIDEBAR -->
-
-  <aside aria-label="Profile and social links" class="profile-sidebar">
-
-    <img
-      alt="Profile photo of Dr. Muhammad Zulfikar Rakhmat"
-      class="profile-photo"
-      src="profile.jpg"
-    >
-
-    <div class="social-links">
-
-      <a
-        aria-label="LinkedIn"
-        href="https://www.linkedin.com/in/muhzulfikar/"
-        rel="noopener noreferrer"
-        target="_blank"
-        title="LinkedIn"
+      <img
+        alt="Profile photo of Dr. Muhammad Zulfikar Rakhmat"
+        class="profile-photo"
+        src="profile.jpg"
       >
 
-        <svg aria-hidden="true" viewBox="0 0 24 24">
+      <div class="social-links">
 
-          <path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.7v5.7h-3.7v-5.1c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7v5.2H9.2v-11Z"></path>
+        <a
+          aria-label="LinkedIn"
+          href="https://www.linkedin.com/in/muhzulfikar/"
+          rel="noopener noreferrer"
+          target="_blank"
+          title="LinkedIn"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.7v5.7h-3.7v-5.1c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7v5.2H9.2v-11Z"></path>
+          </svg>
+        </a>
 
-        </svg>
+        <a
+          aria-label="Medium"
+          href="https://medium.com/@zulfikars"
+          rel="noopener noreferrer"
+          target="_blank"
+          title="Medium"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 7.2c0-.3-.1-.5-.4-.7L2 5.1V4.8h6.3l4.9 10.8 4.3-10.8h6v.3l-1.4 1.1c-.1.1-.2.2-.2.4v11c0 .2.1.3.2.4l1.4 1.1v.3h-7.1v-.3l1.5-1.1c.1-.1.1-.2.1-.4V8.7l-4.9 12.4h-.7L6.7 8.7v8.8c-.1.3.1.7.4.9l1.9 2.3v.3H3.2v-.3l1.9-2.3c.3-.2.4-.6.4-.9V7.2Z"></path>
+          </svg>
+        </a>
 
-      </a>
+        <a
+          aria-label="Email"
+          href="mailto:zulfikar@celios.co.id"
+          title="Email"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8.1L20.3 7H3.7l8.3 6.1Zm0 2.4L3 8.2V17h18V8.2l-9 7.3Z"></path>
+          </svg>
+        </a>
 
+      </div>
 
-      <a
-        aria-label="Medium"
-        href="https://medium.com/@zulfikars"
-        rel="noopener noreferrer"
-        target="_blank"
-        title="Medium"
-      >
+    </aside>
 
-        <svg aria-hidden="true" viewBox="0 0 24 24">
+    <main id="content">
 
-          <path d="M4 7.2c0-.3-.1-.5-.4-.7L2 5.1V4.8h6.3l4.9 10.8 4.3-10.8h6v.3l-1.4 1.1c-.1.1-.2.2-.2.4v11c0 .2.1.3.2.4l1.4 1.1v.3h-7.1v-.3l1.5-1.1c.1-.1.1-.2.1-.4V8.7l-4.9 12.4h-.7L6.7 8.7v8.8c-.1.3.1.7.4.9l1.9 2.3v.3H3.2v-.3l1.9-2.3c.3-.2.4-.6.4-.9V7.2Z"></path>
+      <!-- BIOGRAPHY -->
 
-        </svg>
+      <div class="home-focus" aria-label="Research focus">
+        <p class="focus-regions">
+          China · Indonesia · Middle East
+        </p>
+        <p class="focus-themes">
+          Political Economy · Foreign Influence · Energy Transition &amp; Green Industrial Policy
+        </p>
+      </div>
 
-      </a>
+      <p>
+        I am a researcher from Indonesia. My intellectual formation began at
+        <a href="https://www.qu.edu.qa/">Qatar University</a>
+        (2010–2014), where I earned a B.A. in International Affairs with a concentration in Middle East and Islamic politics.
+        I went on to complete an M.A. in International Politics (2014–2015) and a Ph.D. in Politics (2015–2018) at
+        <a href="https://www.manchester.ac.uk/">the University of Manchester</a>.
+      </p>
 
+      <p>
+        My research examines three interlocking relationships: China–Indonesia,
+        Indonesia–Middle East, and China–Middle East. I approach them as a relational
+        system in which economic interests, strategic calculations and cultural
+        influence continually shape one another across regions.
+      </p>
 
-      <a
-        aria-label="Email"
-        href="mailto:muhzulfikar@gmail.com"
-        title="Email"
-      >
+      <p>
+        I analyse these relationships through the political economy of investment,
+        trade and technology; diplomatic and security cooperation; and the exercise
+        of foreign influence through media, education, culture and people-to-people
+        exchanges. Rather than treating states as unitary actors, I examine the
+        ministries, corporations, political institutions, religious organisations,
+        universities, media and other actors through which engagement occurs.
+      </p>
 
-        <svg aria-hidden="true" viewBox="0 0 24 24">
+      <p>
+        A growing part of my work concerns the global politics of Indonesia's
+        energy transition and green industrial policy. I examine who finances the
+        transition, who benefits from it and who bears its costs, with particular
+        attention to critical minerals, clean energy supply chains and the social
+        and environmental consequences of foreign investment.
+      </p>
 
-          <path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8.1L20.3 7H3.7l8.3 6.1Zm0 2.4L3 8.2V17h18V8.2l-9 7.3Z"></path>
+      <p>
+        I co-founded the
+        <a href="https://celios.co.id/">Center of Economic and Law Studies</a>
+        (CELIOS) in Jakarta, where I direct the China–Indonesia and Indonesia–MENA
+        desks. My work bridges research and policy, and I provide consultancy to
+        foreign diplomatic missions, the European External Action Service (EEAS)
+        and other institutions on these subjects.
+      </p>
 
-        </svg>
+      <!-- GEOGRAPHICAL FOCUS -->
 
-      </a>
+      <section class="home-section" id="geographical-focus">
 
-    </div>
+        <h2>Geographical Focus</h2>
 
-  </aside>
+        <ul class="home-detail-list">
 
+          <li>
+            <span class="detail-name">
+              China–Indonesia Relations
+            </span>
+            <span class="detail-description">
+              Political and economic ties, Chinese investment, foreign influence
+              and subnational engagement.
+            </span>
+          </li>
 
-  <!-- BIOGRAPHY -->
+          <li>
+            <span class="detail-name">
+              Indonesia–Middle East Relations
+            </span>
+            <span class="detail-description">
+              Economic cooperation, diplomacy, labour migration and cultural
+              exchange with the Middle East and North Africa (MENA).
+            </span>
+          </li>
 
-  <main id="content">
+          <li>
+            <span class="detail-name">
+              China–Middle East Relations
+            </span>
+            <span class="detail-description">
+              China's evolving economic, diplomatic and strategic engagement
+              with the region.
+            </span>
+          </li>
 
-    <p>
-      I am a researcher from Indonesia. My intellectual formation began at <a href="https://www.qu.edu.qa">Qatar University</a>, where I earned a B.A. in International Affairs with a concentration in Middle East and Islamic politics. I went on to complete an M.A. in International Politics and a Ph.D. in Politics at <a href="https://www.manchester.ac.uk/">the University of Manchester</a> in the UK, which I completed at the age of 26.
-    </p>
+        </ul>
 
-    <p>
-      My research examines three interlocking relationships: China-Indonesia, Indonesia-Middle East, and China-Middle East. I approach them as a single relational system in which economic interests, strategic calculation, and cultural influence continually shape one another across regions.
-    </p>
+      </section>
 
-    <p>
-      I analyse these ties across three domains: the political economy of investment, trade, and technology; diplomatic, military, and security cooperation; and soft power, encompassing media, education, culture, and people-to-people exchange. I also study the narratives through which external actors seek to shape public perceptions, and how these are received, contested, or amplified domestically. Rather than treating "China," "Indonesia," or "the Middle East" as unitary actors, I disaggregate them into the ministries, sovereign wealth funds, firms, political parties, religious organisations, universities, media outlets, and influencers through which engagement is actually conducted. I also attend to the subnational scale, exploring how provincial and local governments partner with foreign actors and how influence is negotiated unevenly across regions.
-    </p>
+      <!-- RESEARCH THEMES -->
 
-    <p>
-      At the moment, I also dedicate part of my time exploring the global politics of Indonesia's energy transition. This work asks who finances the transition, who benefits from it, and who bears its costs. It looks at the role of Chinese, MENA, and wider international capital, the governance of critical minerals and clean energy supply chains, and the social and environmental consequences of investment in the regions where these projects are built.
-    </p>
+      <section class="home-section" id="research-themes">
 
-    <p>
-      I am currently Director of the China-Indonesia Desk and the Indonesia-MENA Desk at the <a href="https://celios.co.id">Center of Economic and Law Studies</a> (CELIOS) in Jakarta. There, I developed the China-Indonesia Provincial Index, an annually updated measure of Chinese presence across Indonesian provinces, and launched the China-Indonesia Survey, which captures Indonesian public perceptions of China. Meanwhile, as founding Director of Indonesia's first dedicated Indonesia-MENA Desk, I lead research and policy work on economic cooperation, geopolitical dynamics, labour migration, and cultural diplomacy, including the first national survey of Indonesian public perceptions of the MENA region.
-    </p>
+        <h2>Research Themes</h2>
 
-    <p>
-      I am also a research affiliate at the <a href="https://mei.nus.edu.sg/members/muhammad-zulfikar-rakhmat/">Middle East Institute, National University of Singapore</a>, and a visiting researcher at <a href="https://iseas.bufs.ac.kr/bbs/board.php?bo_table=iseas_gallery01">Busan University of Foreign Studies</a>, where I was a research professor between 2022 and 2025. I was also an associate at the London School of Economics' IDEAS from 2022 to 2024. Earlier, I was an assistant professor at Universitas Islam Indonesia and a research associate at the Institute for Development of Economics and Finance (INDEF), and I have taught at Universitas Gadjah Mada, Universitas Airlangga, Bina Nusantara University, Universitas Paramadina, and Universitas Kristen Indonesia.
-    </p>
+        <ul class="home-detail-list">
 
-    <p>
-      I have consulted for, and received grants from, a range of organisations, including Oxfam, USAID, Wikistrat, Freedom House, British Council, Article 19, Indonesia’s Ministry of Finance, the National Research Foundation of Korea, the King Faisal Center for Research and Islamic Studies, and others. My analysis is regularly cited in the New York Times, South China Morning Post, Nikkei Asia Review, Associated Press, Al Jazeera, and Reuters. I received the Outstanding Research award from the Qatar National Research Fund in 2015 and was named Most Productive Author by The Conversation Indonesia in 2020 and 2022.
-    </p>
+          <li>
+            <span class="detail-name">
+              Political Economy
+            </span>
+            <span class="detail-description">
+              Trade, investment, industrial development and the distribution
+              of power and economic benefits.
+            </span>
+          </li>
 
-    <p>
-      Since leaving full-time academia, I have worked primarily in the think tank space, publishing policy papers, reports, and op-eds rather than peer-reviewed articles. The format has changed, but not the method: the same rigorous, evidence-based approach shapes this work, written for policymakers, practitioners, and the wider public.
-    </p>
+          <li>
+            <span class="detail-name">
+              Foreign Influence &amp; FIMI
+            </span>
+            <span class="detail-description">
+              Soft power, foreign information manipulation and interference,
+              media ecosystems, and the domestic reception of external narratives.
+            </span>
+          </li>
 
-    <p>
-      As a person with a disability, I am deeply committed to disability inclusion. I write on the subject and lead <a href="http://sekolabilitas.org">Sekolabilitas</a>, an Indonesia-based NGO working to secure quality education for children with disabilities. I have reflected on my journey in <a href="https://www.goodreads.com/book/show/28619404-inilah-jihadku">a book</a> in Indonesian, with condensed versions in <a href="https://medium.com/@zulfikars/tuhan-hanya-memberikan-kesempurnaan-d92560aaea72">Indonesian</a> and <a href="https://medium.com/@zulfikars/god-has-never-given-me-disability-685bfb8de6c7">English</a>. Outside work, I enjoy hiking and computer programming.
-    </p>
+          <li>
+            <span class="detail-name">
+              Energy Transition &amp; Green Industrial Policy
+            </span>
+            <span class="detail-description">
+              International energy cooperation, transition finance,
+              critical minerals, supply chains and equitable industrial development.
+            </span>
+          </li>
 
-    <p>
-      I am available for commissioned and, on occasion, pro bono engagements, including research collaboration, consultancy, and public speaking. Enquiries: muhzulfikar AT gmail DOT com.
-    </p>
+        </ul>
 
-  </main>
+      </section>
 
+      <!-- RESEARCH PROJECTS -->
 
-  <!-- WEBSITE FOOTER -->
+      <section class="home-section" id="research-projects">
 
-  <footer id="footer">
+        <h2>Research Projects</h2>
 
-    © zulfikars.com.
+        <ul class="home-detail-list">
 
-  </footer>
+          <li>
+            <span class="detail-name">
+              China–Indonesia Provincial Index
+              <span class="home-year">(2024–2026)</span>
+            </span>
+            <span class="detail-description">
+              An annually updated measure of Chinese presence and engagement
+              across Indonesian provinces.
+            </span>
+          </li>
 
-</div>
+          <li>
+            <span class="detail-name">
+              Indonesia–MENA Survey
+              <span class="home-year">(2025)</span>
+            </span>
+            <span class="detail-description">
+              A national study of Indonesian public perceptions of the
+              Middle East and North Africa.
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              China–Indonesia Survey
+              <span class="home-year">(2024–2025)</span>
+            </span>
+            <span class="detail-description">
+              Research on Indonesian public perceptions of China and
+              the bilateral relationship.
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              Reconceptualising Foreign Influence
+              <span class="home-year">(2026)</span>
+            </span>
+            <span class="detail-description">
+              Research on the conceptual foundations of foreign influence
+              and information threats, with attention to local actors
+              and domestic contexts.
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              Green Industrial Policy in Indonesia
+              <span class="home-year">(2026)</span>
+            </span>
+            <span class="detail-description">
+              Research into the political economy, distributional consequences
+              and local dimensions of Indonesia's green industrial transformation.
+            </span>
+          </li>
+
+        </ul>
+
+        <p style="margin-top: 0.9rem;">
+          <a href="publications.html">Explore the publications</a>
+        </p>
+
+      </section>
+
+      <!-- AFFILIATIONS -->
+
+      <section class="home-section" id="affiliations">
+
+        <h2>Affiliations</h2>
+
+        <ul class="home-detail-list">
+
+          <li>
+            <span class="detail-name">
+              <a href="https://celios.co.id/">
+                Center of Economic and Law Studies (CELIOS)
+              </a>
+            </span>
+            <span class="detail-description">
+              Co-Founder; Director of the China–Indonesia Desk and Indonesia–MENA Desk
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              <a href="https://mei.nus.edu.sg/members/muhammad-zulfikar-rakhmat/">
+                Middle East Institute, National University of Singapore
+              </a>
+            </span>
+            <span class="detail-description">
+              Research Affiliate
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              <a href="https://iseas.bufs.ac.kr/bbs/board.php?bo_table=iseas_gallery01">
+                Busan University of Foreign Studies
+              </a>
+            </span>
+            <span class="detail-description">
+              Visiting Researcher; Research Professor (2022–2025)
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              ARTICLE 19
+            </span>
+            <span class="detail-description">
+              Research Consultant
+            </span>
+          </li>
+
+          <li>
+            <span class="detail-name">
+              London School of Economics and Political Science – LSE IDEAS
+            </span>
+            <span class="detail-description">
+              Project Associate (2022–2024)
+            </span>
+          </li>
+
+        </ul>
+
+        <p style="margin-top: 0.9rem;">
+          My academic and research appointments have also included Universitas
+          Islam Indonesia (2019–2023) and the Institute for Development of
+          Economics and Finance (INDEF). I have taught at Qatar University,
+          Universitas Gadjah Mada, Universitas Airlangga, Bina Nusantara University,
+          Universitas Paramadina and Universitas Kristen Indonesia.
+        </p>
+
+      </section>
+
+      <!-- WRITING -->
+
+      <section class="home-section" id="writing">
+
+        <h2>Writing</h2>
+
+        <p>
+          My publications include books, peer-reviewed articles, research reports,
+          policy papers and commentary. My work connects academic research with
+          public debate, seeking to make evidence and analysis accessible to
+          policymakers, practitioners and wider audiences.
+        </p>
+
+        <p>
+          <a href="publications.html">Browse all publications</a>
+          ·
+          <a href="publication-archive.html">Complete publication archive</a>
+        </p>
+
+      </section>
+
+      <!-- SPEAKING AND MEDIA ENGAGEMENTS -->
+
+      <section class="home-section" id="engagements">
+
+        <h2>Speaking &amp; Media Engagements</h2>
+
+        <p>
+          I contribute to academic conferences, policy dialogues, workshops,
+          public lectures and media discussions on my research areas.
+          My analysis has been cited by international media including the
+          New York Times, South China Morning Post, Nikkei Asia,
+          Associated Press, Al Jazeera and Reuters.
+        </p>
+
+        <p>
+          <a href="speakings.html">Browse speaking engagements</a>
+        </p>
+
+      </section>
+
+      <!-- BEYOND RESEARCH -->
+
+      <section class="home-section" id="beyond-research">
+
+        <h2>Beyond Research</h2>
+
+        <p>
+          As a person with a disability, I am deeply committed to disability
+          inclusion. I write on the subject and lead
+          <a href="http://sekolabilitas.org">Sekolabilitas</a>,
+          an Indonesia-based NGO working to secure quality education for
+          children with disabilities. I have reflected on my journey in
+          <a href="https://www.goodreads.com/book/show/28619404-inilah-jihadku">a book</a>
+          in Indonesian, with condensed versions in
+          <a href="https://medium.com/@zulfikars/tuhan-hanya-memberikan-kesempurnaan-d92560aaea72">Indonesian</a>
+          and
+          <a href="https://medium.com/@zulfikars/god-has-never-given-me-disability-685bfb8de6c7">English</a>.
+        </p>
+
+        <p>
+          Outside work, I enjoy hiking and computer programming.
+          <a href="travels.html">Travels</a>.
+        </p>
+
+      </section>
+
+      <!-- CONTACT -->
+
+      <section class="home-section" id="contact">
+
+        <h2>Contact</h2>
+
+        <p>
+          For research collaboration, consultancy, media enquiries and speaking
+          invitations, please contact me at
+          <a href="mailto:zulfikar@celios.co.id">zulfikar@celios.co.id</a>.
+        </p>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer id="footer">
+      © zulfikars.com.
+    </footer>
+
+  </div>
 
 </body>
-
 </html>
